@@ -1,0 +1,53 @@
+{
+  "env": {
+    "robot": {
+      "type": "bi_so_follower",
+      "id": "bi_so_follower",
+      "left_arm_config": {
+        "port": "/dev/zuocong_l",
+        "cameras": {
+          "handeye": { "type": "opencv", "index_or_path": 6, "width": 640, "height": 480, "fps": 30 },
+          "global": { "type": "opencv", "index_or_path": 4, "width": 640, "height": 480, "fps": 30 }
+        }
+      },
+      "right_arm_config": {
+        "port": "/dev/zuocong_r",
+        "cameras": {
+          "handeye": { "type": "opencv", "index_or_path": 2, "width": 640, "height": 480, "fps": 30 },
+          "global": { "type": "opencv", "index_or_path": 0, "width": 640, "height": 480, "fps": 30 }
+        }
+      }
+    },
+    "teleop": {
+      "type": "bi_so_leader",
+      "id": "bi_so_leader",
+      "left_arm_config": { "port": "/dev/zuozhu_l", "use_degrees": true },
+      "right_arm_config": { "port": "/dev/zuozhu_r", "use_degrees": true }
+    },
+    "processor": {
+      "control_mode": "leader",
+      "observation": {
+        "display_cameras": true,
+        "add_joint_velocity_to_observation": true,
+        "add_current_to_observation": true
+      },
+      "gripper": { "use_gripper": true, "gripper_penalty": -0.02 },
+      "reset": { "fixed_reset_joint_positions": null, "reset_time_s": 2.5, "control_time_s": 120.0, "terminate_on_success": true },
+      "inverse_kinematics": null,  
+      "reward_classifier": { "pretrained_path": null, "success_threshold": 0.5, "success_reward": 1.0 },
+      "max_gripper_pos": 30
+    },
+    "name": "real_robot",
+    "fps": 30
+  },
+  "dataset": {
+    "repo_id": "Jezetek/EB_3steps_rl",
+    "root": null,
+    "task": "RL:Open the door, press the red button at the bottom right corner of the second row",
+    "num_episodes_to_record": 50,
+    "replay_episode": null,
+    "push_to_hub": true
+  },
+  "mode": null,
+  "device": "cpu"
+}

@@ -1,0 +1,58 @@
+{
+  "dataset": {
+    "repo_id": "RL__reward_dataset_gamepad_single_arm_20260211_180849",
+    "root": "/home/ysy/hj/lerobot/examples/tutorial/rl/rl_datasets/RL__reward_dataset_gamepad_single_arm_20260211_180849"
+  },
+  "policy": {
+    "type": "reward_classifier",
+    "model_name": "/home/ysy/hj/lerobot/examples/tutorial/rl/models/resnet10",
+    "local_model_path": "/home/ysy/hj/lerobot/examples/tutorial/rl/models/resnet10",
+    "model_type": "cnn",
+    "num_cameras": 2,
+    "num_classes": 2,
+    "hidden_dim": 256,
+    "dropout_rate": 0.1,
+    "learning_rate": 1e-4,
+    "device": "cuda",
+    "use_amp": true,
+    "input_features": {
+      "observation.images.handeye": {
+        "type": "VISUAL",
+        "shape": [
+          3,
+          480,
+          640
+        ]
+      },
+      "observation.images.global": {
+        "type": "VISUAL",
+        "shape": [
+          3,
+          480,
+          640
+        ]
+      }
+    }
+  },
+  "batch_size": 8,
+  "num_workers": 1,
+  "steps": 1000,
+  "log_freq": 10,
+  "eval_freq": 100,
+  "save_freq": 100,
+  "save_checkpoint": true,
+  "seed": 2,
+  "resume": false,
+  "fps": 10,
+  "number_of_steps_after_success": 10,
+  "optimizer": {
+    "grad_clip_norm": 10.0
+  },
+  "wandb": {
+    "enable": false,
+    "project": "reward-classifier",
+    "disable_artifact": false
+  },
+  "job_name": "reward-classifier",
+  "output_dir": "outputs/reward_classifier_v2"
+}

@@ -1,0 +1,347 @@
+{
+  "output_dir": "/home/ysy/hj/lerobot/outputs/rl_training_server_v2_20260213_093412",
+  "job_name": "so101_hilserl_gamepad",
+  "resume": false,
+  "seed": 1000,
+  "num_workers": 1,
+  "batch_size": 8,
+  "steps": 100000,
+  "log_freq": 500,
+  "save_checkpoint": true,
+  "save_freq": 2000000,
+  "wandb": {
+    "enable": false,
+    "project": "so101_real",
+    "disable_artifact": true
+  },
+  "dataset": {
+    "repo_id": "RL__reward_dataset_gamepad_single_arm_20260211_180849",
+    "root": "/home/ysy/hj/lerobot/examples/tutorial/rl/rl_datasets/RL__reward_dataset_gamepad_single_arm_20260211_180849",
+    "use_imagenet_stats": false
+  },
+  "policy": {
+    "type": "sac",
+    "n_obs_steps": 1,
+    "normalization_mapping": {
+      "VISUAL": "MEAN_STD",
+      "STATE": "MIN_MAX",
+      "ENV": "MIN_MAX",
+      "ACTION": "MIN_MAX"
+    },
+    "input_features": {
+      "observation.images.handeye": {
+        "type": "VISUAL",
+        "shape": [
+          3,
+          128,
+          128
+        ]
+      },
+      "observation.images.global": {
+        "type": "VISUAL",
+        "shape": [
+          3,
+          128,
+          128
+        ]
+      },
+      "observation.state": {
+        "type": "STATE",
+        "shape": [
+          18
+        ]
+      }
+    },
+    "output_features": {
+      "action": {
+        "type": "ACTION",
+        "shape": [
+          7
+        ]
+      }
+    },
+    "device": "cuda",
+    "use_amp": false,
+    "dataset_stats": {
+      "observation.images.handeye": {
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "observation.images.global": {
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "observation.state": {
+        "min": [
+          -35.47252655029297,
+          -95.9120864868164,
+          6.109889984130859,
+          -93.89010620117188,
+          -156.96702575683594,
+          3.3045976161956787,
+          -158.2417449951172,
+          -237.36257934570312,
+          -406.1537780761719,
+          -276.923095703125,
+          -453.6263732910156,
+          -71.12062072753906,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max": [
+          33.18681335449219,
+          58.373626708984375,
+          143.25274658203125,
+          62.153846740722656,
+          143.95603942871094,
+          94.61206817626953,
+          150.3296661376953,
+          477.3626403808594,
+          142.4176025390625,
+          200.43955993652344,
+          519.5603637695312,
+          191.81040954589844,
+          123.0,
+          472.0,
+          527.0,
+          238.0,
+          1531.0,
+          156.0
+        ]
+      },
+      "action": {
+        "min": [
+          -0.999969482421875,
+          -0.999969482421875,
+          -0.999969482421875,
+          0.0,
+          0.0,
+          -0.999969482421875,
+          1.0
+        ],
+        "max": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          1.0,
+          2.0
+        ]
+      }
+    },
+    "num_discrete_actions": null,
+    "storage_device": "cpu",
+    "vision_encoder_name": "/home/ysy/hj/lerobot/examples/tutorial/rl/models/resnet10",
+    "freeze_vision_encoder": true,
+    "image_encoder_hidden_dim": 32,
+    "shared_encoder": true,
+    "online_steps": 1000000,
+    "online_buffer_capacity": 5000,
+    "offline_buffer_capacity": 2500,
+    "online_step_before_learning": 10,
+    "policy_update_freq": 1,
+    "discount": 0.97,
+    "async_prefetch": false,
+    "temperature_init": 0.01,
+    "num_critics": 2,
+    "num_subsample_critics": null,
+    "critic_lr": 0.0003,
+    "actor_lr": 0.0003,
+    "temperature_lr": 0.0003,
+    "critic_target_update_weight": 0.005,
+    "utd_ratio": 2,
+    "state_encoder_hidden_dim": 256,
+    "latent_dim": 256,
+    "target_entropy": null,
+    "use_backup_entropy": true,
+    "grad_clip_norm": 40.0,
+    "critic_network_kwargs": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "activate_final": true,
+      "final_activation": null
+    },
+    "actor_network_kwargs": {
+      "hidden_dims": [
+        256,
+        256
+      ],
+      "activate_final": true
+    },
+    "policy_kwargs": {
+      "use_tanh_squash": true,
+      "std_min": 1e-05,
+      "std_max": 10.0,
+      "init_final": 0.05
+    },
+    "actor_learner_config": {
+      "learner_host": "127.0.0.1",
+      "learner_port": 50051,
+      "policy_parameters_push_frequency": 4
+    },
+    "concurrency": {
+      "actor": "threads",
+      "learner": "threads"
+    },
+    "push_to_hub": false
+  },
+  "env": {
+    "type": "gym_manipulator",
+    "robot": {
+      "type": "so101_follower",
+      "id": "so101_follower_rl",
+      "port": "/dev/zuocong_l",
+      "use_degrees": true,
+      "cameras": {
+        "handeye": {
+          "type": "opencv",
+          "index_or_path": 6,
+          "width": 640,
+          "height": 480,
+          "fps": 30
+        },
+        "global": {
+          "type": "opencv",
+          "index_or_path": 4,
+          "width": 640,
+          "height": 480,
+          "fps": 30
+        }
+      }
+    },
+    "teleop": {
+      "type": "gamepad",
+      "use_gripper": true
+    },
+    "processor": {
+      "control_mode": "gamepad",
+      "observation": {
+        "display_cameras": true,
+        "add_joint_velocity_to_observation": true,
+        "add_current_to_observation": true
+      },
+      "image_preprocessing": {
+        "crop_params_dict": {
+          "observation.images.handeye": [
+            0,
+            0,
+            480,
+            640
+          ],
+          "observation.images.global": [
+            0,
+            0,
+            480,
+            640
+          ]
+        },
+        "resize_size": [
+          128,
+          128
+        ]
+      },
+      "gripper": {
+        "use_gripper": true,
+        "gripper_penalty": -0.02
+      },
+      "reset": {
+        "fixed_reset_joint_positions": null,
+        "reset_time_s": 2.5,
+        "control_time_s": 120.0,
+        "terminate_on_success": true
+      },
+      "inverse_kinematics": {
+        "urdf_path": "/home/ysy/hj/lerobot/examples/tutorial/rl/so101_new_calib.urdf",
+        "target_frame_name": "gripper_frame_link",
+        "end_effector_bounds": {
+          "min": [
+            0.16,
+            -0.08,
+            0.03
+          ],
+          "max": [
+            0.24,
+            0.2,
+            0.1
+          ]
+        },
+        "end_effector_step_sizes": {
+          "x": 0.01,
+          "y": 0.01,
+          "z": 0.01,
+          "wx": 0.15,
+          "wy": 0.15,
+          "wz": 0.15
+        }
+      },
+      "reward_classifier": {
+        "pretrained_path": "/home/ysy/hj/lerobot/outputs/reward_classifier_v2/final",
+        "success_threshold": 0.5,
+        "success_reward": 1.0
+      },
+      "max_gripper_pos": 100
+    },
+    "name": "real_robot",
+    "fps": 30,
+    "task": "Single-arm: open panel, press red button, close panel",
+    "features": {
+      "observation.images.handeye": {
+        "type": "VISUAL",
+        "shape": [
+          128,
+          128,
+          3
+        ]
+      },
+      "observation.images.global": {
+        "type": "VISUAL",
+        "shape": [
+          128,
+          128,
+          3
+        ]
+      },
+      "observation.state": {
+        "type": "STATE",
+        "shape": [
+          18
+        ]
+      },
+      "action": {
+        "type": "ACTION",
+        "shape": [
+          7
+        ]
+      }
+    },
+    "features_map": {
+      "observation.images.handeye": "observation.images.handeye",
+      "observation.images.global": "observation.images.global",
+      "observation.state": "observation.state",
+      "action": "action"
+    }
+  }
+}
